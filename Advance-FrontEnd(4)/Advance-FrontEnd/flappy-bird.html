@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Phi – Nguyễn Nhật Phi</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#14273d;font-family:Arial,Helvetica,sans-serif;color:#e8eef5}
+  h1{margin:16px 0 4px;font-size:22px}
+  p.hint{margin:0 0 12px;font-size:14px;color:#9fb3c8;text-align:center;padding:0 12px}
+  kbd{background:#e8eef5;color:#14273d;border-radius:3px;padding:1px 6px;font-weight:bold}
+  canvas{border:3px solid #e8eef5;border-radius:6px;max-width:96vw;touch-action:none;background:#cfe6f2}
+  .bar{display:flex;gap:8px;margin:10px 0 20px}
+  button{font:inherit;padding:8px 16px;border:0;border-radius:4px;background:#e8483b;color:#fff;cursor:pointer}
+  button.ghost{background:#2b4a6b}
+  button:focus-visible{outline:3px solid #ffd65a}
+</style>
+</head>
+<body>
+<h1>Flappy Phi</h1>
+<p class="hint">Giữ <kbd>↓</kbd> để bay lên, thả ra để rơi · <kbd>P</kbd> tạm dừng · <kbd>R</kbd> chơi lại · Trên điện thoại: chạm giữ màn hình</p>
+<div id="game"></div>
+<div class="bar">
+  <button id="btnStart">Bắt đầu</button>
+  <button id="btnPause" class="ghost">Tạm dừng</button>
+</div>
+
+<script>
+/* =========================================================
+   Flappy Bird theo cấu trúc bài hướng dẫn game canvas
+   (component, myGameArea, updateGameArea, everyinterval)
+   + Level, phím mũi tên xuống, chơi mượt hơn và tính năng thêm
+   ========================================================= */
+
+// ----- Cấu hình level: điểm cần đạt và interval (ms) của vòng lặp -----
+var LEVELS = [
+  { level: 1, from: 0,  interval: 40 },
+  { level: 2, from: 5,  interval: 30 },
+  { level: 3, from: 20, interval: 25 },
+  { level: 4, from: 40, interval: 20 }
+];
+var WIN_SCORE = 50;          // 50 điểm: dừng game, hiển thị chiến thắng
+
+// ----- Hình ảnh riêng -----
+var imgBird = new Image();  imgBird.src = "bird.png";
+var imgPipe = new Image();  imgPipe.src = "pipe.png";
+var imgCap  = new Image();  imgCap.src  = "pipe-cap.png";
+
+var myGamePiece, myObstacles = [], score = 0, currentLevel = LEVELS[0];
+var state = "ready";        // ready | playing | paused | over | win
+var best = 0;
+try { best = parseInt(localStorage.getItem("flappyPhiBest") || "0", 10); } catch (e) {}
+
+var myGameArea = {
+  canvas: document.createElement("canvas"),
+  start: function () {
+    this.canvas.width = 480;
+    this.canvas.height = 320;
+    this.context = this.canvas.getContext("2d");
+    document.getElementById("game").appendChild(this.canvas);
+    this.frameNo = 0;
+    this.setLoop(currentLevel.interval);
+  },
+  // Đổi tốc độ vòng lặp khi lên level
+  setLoop: function (ms) {
+    clearInterval(this.interval);
+    this.interval = setInterval(updateGameArea, ms);
+  },
+  clear: function () { this.context.clearRect(0, 0, this.canvas.width, this.canvas.height); },
+  stop: function () { clearInterval(this.interval); }
+};
+
+// ----- Đối tượng trong game -----
+function component(width, height, img, x, y, kind) {
+  this.kind = kind;
+  this.width = width; this.height = height;
+  this.x = x; this.y = y;
+  this.speedY = 0;
+  this.gravity = 0.12;
+  this.gravitySpeed = 0;
+  this.passed = false;
+
+  this.update = function () {
+    var ctx = myGameArea.context;
+    if (this.kind === "bird") {
+      // Nghiêng mỏ theo hướng bay cho cảm giác tự nhiên
+      var angle = Math.max(-0.5, Math.min(0.7, this.gravitySpeed / 6));
+      ctx.save();
+      ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+      ctx.rotate(angle);
+      ctx.drawImage(img, -this.width / 2, -this.height / 2, this.width, this.height);
+      ctx.restore();
+    } else {
+      // Ống: thân kéo dài + nắp ở đầu hướng về khe hở
+      ctx.drawImage(img, this.x, this.y, this.width, this.height);
+      var capY = this.kind === "top" ? this.y + this.height - 18 : this.y;
+      ctx.drawImage(imgCap, this.x - 6, capY, this.width + 12, 18);
+    }
+  };
+
+  this.newPos = function () {
+    this.gravitySpeed += this.gravity;
+    // CẢI TIẾN 1: giới hạn tốc độ rơi/bay để chim không lao quá nhanh
+    this.gravitySpeed = Math.max(-3.5, Math.min(4.5, this.gravitySpeed));
+    this.y += this.speedY + this.gravitySpeed;
+    var bottom = myGameArea.canvas.height - this.height;
+    if (this.y > bottom) { this.y = bottom; this.gravitySpeed = 0; }
+    if (this.y < 0)      { this.y = 0;      this.gravitySpeed = 0; }
+  };
+
+  this.crashWith = function (other) {
+    // CẢI TIẾN 2: thu hẹp vùng va chạm của chim 6px mỗi cạnh,
+    // vì ảnh có phần trong suốt quanh thân -> đỡ "chết oan"
+    var p = 6;
+    var l = this.x + p, r = this.x + this.width - p, t = this.y + p, b = this.y + this.height - p;
+    return !(b < other.y || t > other.y + other.height || r < other.x || l > other.x + other.width);
+  };
+}
+
+function everyinterval(n) { return (myGameArea.frameNo / n) % 1 === 0; }
+
+// ----- Vòng lặp chính -----
+function updateGameArea() {
+  if (state !== "playing") return;
+
+  for (var i = 0; i < myObstacles.length; i++) {
+    if (myGamePiece.crashWith(myObstacles[i])) { endGame("over"); return; }
+  }
+
+  myGameArea.clear();
+  drawBackground();
+  myGameArea.frameNo += 1;
+
+  // Sinh cặp ống mới. Khoảng cách theo frame giữ nguyên ở mọi level,
+  // level cao hơn chỉ chạy nhanh hơn do interval nhỏ hơn
+  if (myGameArea.frameNo === 1 || everyinterval(110)) {
+    var W = myGameArea.canvas.width, H = myGameArea.canvas.height;
+    // CẢI TIẾN 3: khe hở rộng hơn ở level thấp, hẹp dần ở level cao
+    var gap = 130 - (currentLevel.level - 1) * 10;
+    // CẢI TIẾN 4: vị trí khe chỉ lệch tối đa 90px so với khe trước -> không bị "bẫy"
+    var prev = myObstacles.length ? myObstacles[myObstacles.length - 1].gapTop : 90;
+    var top = Math.floor(Math.max(30, Math.min(H - gap - 30, prev + (Math.random() * 180 - 90))));
+    var t = new component(52, top, imgPipe, W, 0, "top");
+    var b = new component(52, H - top - gap, imgPipe, W, top + gap, "bottom");
+    b.gapTop = top;
+    myObstacles.push(t, b);
+  }
+
+  for (i = 0; i < myObstacles.length; i++) {
+    myObstacles[i].x -= 2;
+    myObstacles[i].update();
+    // Tính điểm khi chim vượt qua ống dưới của mỗi cặp
+    if (myObstacles[i].kind === "bottom" && !myObstacles[i].passed &&
+        myObstacles[i].x + myObstacles[i].width < myGamePiece.x) {
+      myObstacles[i].passed = true;
+      score += 1;
+      // Kỷ lục cập nhật ngay khi vượt, không đợi hết ván
+      if (score > best) { best = score; try { localStorage.setItem("flappyPhiBest", best); } catch (e) {} }
+      checkLevel();
+      if (score >= WIN_SCORE) { endGame("win"); return; }
+    }
+  }
+  // Xoá ống đã ra khỏi màn hình để nhẹ bộ nhớ
+  myObstacles = myObstacles.filter(function (o) { return o.x + o.width > -20; });
+
+  myGamePiece.newPos();
+  myGamePiece.update();
+  drawHud();
+}
+
+// ----- Level -----
+function checkLevel() {
+  for (var i = LEVELS.length - 1; i >= 0; i--) {
+    if (score >= LEVELS[i].from) {
+      if (LEVELS[i].level !== currentLevel.level) {
+        currentLevel = LEVELS[i];
+        myGameArea.setLoop(currentLevel.interval);  // đổi interval theo level
+        flash = 40;                                   // hiện chữ "LEVEL UP" ~40 frame
+      }
+      return;
+    }
+  }
+}
+
+// ----- Vẽ nền, điểm, level -----
+var flash = 0;
+function drawBackground() {
+  var ctx = myGameArea.context, W = myGameArea.canvas.width, H = myGameArea.canvas.height;
+  var g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#cfe6f2"); g.addColorStop(1, "#f4f7fa");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // Mây trôi chậm hơn ống tạo hiệu ứng chiều sâu
+  ctx.fillStyle = "rgba(255,255,255,.8)";
+  for (var k = 0; k < 4; k++) {
+    var cx = (k * 160 - myGameArea.frameNo * 0.5) % (W + 120);
+    if (cx < -120) cx += W + 120;
+    ctx.beginPath(); ctx.ellipse(cx + 60, 50 + (k % 2) * 40, 40, 14, 0, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function drawHud() {
+  var ctx = myGameArea.context, W = myGameArea.canvas.width;
+  // Nền mờ phía sau chữ để ống không che mất Level và điểm
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillRect(4, 6, 118, 46); ctx.fillRect(W - 140, 6, 136, 46);
+  ctx.font = "bold 18px Arial"; ctx.textAlign = "left";
+  ctx.fillStyle = "#1e466e";
+  ctx.fillText("LEVEL " + currentLevel.level, 12, 26);                 // góc trên bên trái
+  ctx.font = "13px Arial";
+  ctx.fillText("Interval: " + currentLevel.interval + "ms", 12, 44);
+  ctx.textAlign = "right"; ctx.font = "bold 18px Arial";
+  ctx.fillText("Điểm: " + score + " / " + WIN_SCORE, W - 12, 26);
+  ctx.font = "13px Arial"; ctx.fillText("Kỷ lục: " + best, W - 12, 44);
+  if (flash > 0) {
+    flash--;
+    ctx.textAlign = "center"; ctx.font = "bold 34px Arial"; ctx.fillStyle = "#e8483b";
+    ctx.fillText("LEVEL " + currentLevel.level + "!", W / 2, 120);
+  }
+}
+function drawMessage(title, sub) {
+  var ctx = myGameArea.context, W = myGameArea.canvas.width, H = myGameArea.canvas.height;
+  ctx.fillStyle = "rgba(20,39,61,.72)"; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff";
+  ctx.font = "bold 34px Arial"; ctx.fillText(title, W / 2, H / 2 - 10);
+  ctx.font = "16px Arial"; ctx.fillText(sub, W / 2, H / 2 + 24);
+}
+
+// ----- Bắt đầu / kết thúc -----
+function startGame() {
+  myGameArea.stop();
+  score = 0; currentLevel = LEVELS[0]; myObstacles = []; flash = 0;
+  myGamePiece = new component(40, 30, imgBird, 70, 140, "bird");
+  if (!myGameArea.context) myGameArea.start(); else { myGameArea.frameNo = 0; myGameArea.setLoop(currentLevel.interval); }
+  state = "playing";
+}
+function endGame(result) {
+  state = result;
+  myGameArea.stop();
+  if (score > best) { best = score; try { localStorage.setItem("flappyPhiBest", best); } catch (e) {} }
+  if (result === "win") drawMessage("🏆 CHIẾN THẮNG!", "Bạn đạt " + score + " điểm · Nhấn R để chơi lại");
+  else drawMessage("Thua rồi!", "Điểm: " + score + " · Level " + currentLevel.level + " · Nhấn R để chơi lại");
+}
+function togglePause() {
+  if (state === "playing") { state = "paused"; drawMessage("Tạm dừng", "Nhấn P để chơi tiếp"); }
+  else if (state === "paused") { state = "playing"; }
+}
+
+// ----- Điều khiển: thay mousedown bằng keydown mũi tên xuống -----
+function accelerate(n) { if (myGamePiece) myGamePiece.gravity = n; }
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();                 // không cuộn trang khi nhấn mũi tên
+    if (state === "ready") startGame();
+    accelerate(-0.25);                   // giữ phím: bay lên
+  } else if (e.key === "p" || e.key === "P") togglePause();
+  else if (e.key === "r" || e.key === "R") startGame();
+});
+document.addEventListener("keyup", function (e) {
+  if (e.key === "ArrowDown") accelerate(0.12);  // thả phím: rơi xuống
+});
+// Tính năng thêm: hỗ trợ chạm trên điện thoại
+myGameArea.canvas.addEventListener("touchstart", function (e) { e.preventDefault(); if (state === "ready") startGame(); accelerate(-0.25); });
+myGameArea.canvas.addEventListener("touchend", function () { accelerate(0.12); });
+
+document.getElementById("btnStart").onclick = function () { startGame(); this.blur(); };
+document.getElementById("btnPause").onclick = function () { togglePause(); this.blur(); };
+
+// Màn hình chờ
+window.onload = function () {
+  myGameArea.start(); myGameArea.stop();
+  drawBackground();
+  myGameArea.context.drawImage(imgBird, 70, 140, 40, 30);
+  drawMessage("Flappy Phi", "Nhấn ↓ hoặc nút Bắt đầu");
+};
+</script>
+</body>
+</html>

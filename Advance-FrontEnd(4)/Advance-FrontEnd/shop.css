@@ -1,0 +1,92 @@
+/* ===== Mộc Da – style riêng cho shop (dùng kèm Bootstrap 3.4.1) ===== */
+:root{--brand:#1e466e;--accent:#e8483b;--soft:#f4f7fa}
+body{background:var(--soft);font-family:"Helvetica Neue",Arial,sans-serif;padding-bottom:40px}
+.navbar-default{background:#fff;border-color:#e3e8ee}
+.navbar-brand{padding:10px 15px}
+.navbar-brand img{height:30px}
+.navbar-default .navbar-nav>.active>a{background:var(--soft);color:var(--brand);font-weight:bold}
+.carousel{margin-bottom:24px;border-radius:6px;overflow:hidden}
+.carousel img{width:100%}
+.list-group-item.active,.list-group-item.active:hover{background:var(--brand);border-color:var(--brand)}
+h3.side-title{margin-top:0}
+
+/* ----- Thẻ sản phẩm ----- */
+.product .thumbnail{position:relative;padding:0;border-radius:6px;transition:box-shadow .2s,transform .2s;background:#fff}
+.product .thumbnail:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);transform:translateY(-2px)}
+.product .thumbnail>a>img{border-radius:6px 6px 0 0}
+.product .caption{padding:10px 12px}
+.product h4.name{font-size:14px;height:34px;overflow:hidden;margin:4px 0 6px;line-height:17px}
+.price{color:var(--accent);font-weight:bold;font-size:17px}
+.old-price{color:#999;text-decoration:line-through;font-size:12px;margin-left:6px}
+
+/* Nhãn giảm giá góc trên trái: hình ruy-băng cắt nhọn giống Tiki */
+.badge-discount{position:absolute;top:10px;left:10px;z-index:2;background:var(--accent);color:#fff;
+  font-weight:bold;font-size:13px;padding:6px 8px 12px;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+/* Nhãn New / Best seller góc trên phải */
+.badge-tag{position:absolute;top:12px;right:10px;z-index:2;color:#fff;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:2px}
+.badge-tag.new{background:#d0021b}
+.badge-tag.best{background:#f5a623}
+
+/* Nút thêm giỏ hàng tròn giữa ảnh và caption (theo hướng dẫn) */
+.add-to-cart{text-align:center;margin-top:-18px;position:relative;z-index:2}
+.add-to-cart a{font-size:30px;color:var(--brand);background:#fff;border-radius:50%;text-decoration:none}
+
+/* ----- Trạng thái kho bằng Bootstrap progress ----- */
+.stock{display:flex;align-items:center;gap:8px;margin:8px 0 6px}
+.stock .progress{flex:1;height:18px;margin:0;border-radius:10px;background:#ffd9c7;position:relative}
+.stock .progress-bar{background:linear-gradient(90deg,#ff7a45,#ff4d2e);border-radius:10px}
+.stock .progress-label{position:absolute;left:6px;right:6px;top:0;overflow:hidden;text-overflow:ellipsis;line-height:18px;font-size:11px;color:#8a2c0d;text-align:center;white-space:nowrap;font-weight:bold}
+/* Thanh gần đầy thì chữ trắng cho dễ đọc */
+.stock .progress.hot .progress-label{color:#fff}
+.stock .countdown{font-size:11px;color:#666;white-space:nowrap}
+
+/* Star rating (kartik) – thu nhỏ cho thẻ sản phẩm */
+.ratings{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:6px}
+.ratings>a,.ratings>span{white-space:nowrap}
+.ratings .rating-container .rating-stars{line-height:1}
+.ratings .rating-xs{font-size:1.2em}
+
+/* ----- Trang chi tiết ----- */
+.detail .thumbnail{padding:16px;background:#fff}
+.xzoom{width:100%;border-radius:6px;box-shadow:none}
+.xzoom-thumbs{margin-top:10px}
+.xzoom-gallery{width:100%;border:2px solid transparent;border-radius:4px;cursor:pointer}
+.xzoom-gallery.xactive{border-color:var(--brand)}
+.size-group .btn.active{background:var(--brand);color:#fff}
+.comment{border-bottom:1px solid #eee;padding:12px 0}
+
+/* ----- Trang trạng thái đơn ----- */
+.order-row .thumbnail{padding:8px;background:#fff;margin-bottom:10px}
+.order-row .row{display:flex;align-items:center;flex-wrap:wrap}
+@media (max-width:767px){
+  .order-row .row>div{margin:4px 0}
+  .product h4.name{height:auto}
+}
+/* Khung phóng to của xZoom phải nằm trên các nút của form */
+.xzoom-source,.xzoom-preview{z-index:1000 !important}
+/* Cho dãy sao nằm cùng dòng với chữ */
+.rating-container{display:inline-block;vertical-align:middle}
+.rating-container .caption{display:none}
+#comments .ratings{font-size:14px}
+
+/* Ô đánh giá: sao, ô nhận xét, nút gửi xếp gọn trên một hàng */
+.review-box{margin:12px 0 4px}
+.review-box label{display:block;margin-bottom:6px}
+.review-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.review-row>div{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.review-row textarea{flex:1 1 220px;resize:vertical}
+.comments-title{margin:18px 0 4px}
+.comment-head{display:flex;align-items:center;gap:8px}
+.comment-head .text-muted{margin-left:auto;font-size:12px}
+.comment p{margin:4px 0 0}
+.comment-head .rating-container,.ratings .rating-container{flex:0 0 auto;width:auto}
+.comment-head strong{white-space:nowrap}
+/* Input gốc của star-rating chỉ để lưu giá trị, ẩn đi để không chiếm chỗ */
+input.rating-input{display:none}
+/* Thanh công cụ zoom dưới gallery */
+.zoom-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.zoom-tools .btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+#xzoom-main{cursor:zoom-in}
+/* Chú thích ảnh (title) mà xZoom hiển thị trong khung phóng to */
+.xzoom-caption{background:rgba(30,70,110,.85)!important;color:#fff;font-size:13px;padding:4px 8px}

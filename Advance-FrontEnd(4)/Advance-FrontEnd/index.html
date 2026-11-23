@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced FrontEnd – Nguyễn Nhật Phi</title>
+<style>
+  :root{--ink:#1d2a44;--paper:#fbfaf6;--accent:#e0a100;--muted:#5b6478;--card:#fff;--line:#e3e6ee}
+  @media (prefers-color-scheme:dark){:root{--ink:#e8eef5;--paper:#14273d;--muted:#9fb3c8;--card:#1c3350;--line:#2b4a6b}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  main{max-width:900px;margin:0 auto;padding:40px 20px 60px}
+  .eyebrow{font-weight:700;letter-spacing:.08em;color:var(--accent);font-size:.85rem;text-transform:uppercase}
+  h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:6px 0 10px}
+  .info{display:flex;flex-wrap:wrap;gap:6px 24px;border-left:4px solid var(--accent);padding:8px 16px;background:var(--card);margin:20px 0 32px}
+  h2{font-size:1.25rem;margin:36px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem;flex:1}
+  .card a{color:var(--ink);font-weight:700;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+  .card a:hover,.card a:focus-visible{background:var(--accent);color:#1d2a44;outline:none}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--line);margin-bottom:8px}
+  ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Chương 6 · Advanced FrontEnd</div>
+  <h1>Bootstrap, jQuery và game trên canvas</h1>
+  <p>Áp dụng Bootstrap 3 và các thư viện jQuery vào một cửa hàng mỹ phẩm, viết jQuery đọc dữ liệu trang LMS, và hoàn thiện game Flappy Bird có hệ thống level.</p>
+  <div class="info">
+    <span><strong>Họ và tên:</strong> Nguyễn Nhật Phi</span>
+    <span><strong>MSSV:</strong> 31241025042</span>
+    <span><strong>Lớp học phần:</strong> 26C1INF50902701</span>
+  </div>
+
+  <h2>Nhóm 2 – Áp dụng vào tình huống thực tế</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Bootstrap 3 · xZoom · Star rating</span>
+      <h3>Cửa hàng Mộc Da</h3>
+      <p>Shop mỹ phẩm chăm sóc da: nhãn giảm giá và New/Best seller, thanh trạng thái kho, phóng to ảnh sản phẩm, đánh giá sao.</p>
+      <a href="ecommerce.html">Mở cửa hàng</a></div>
+    <div class="card"><span class="tag">jQuery</span>
+      <h3>jQuery cho LMS UEH</h3>
+      <p>In bài nộp thứ 5 và liệt kê từng chủ đề có bài tập hay không, kèm hạn nộp.</p>
+      <a href="bookmarklet.html">Nút chạy trên LMS</a> · <a href="lms.js">Xem script</a></div>
+    <div class="card"><span class="tag">Canvas · JavaScript</span>
+      <h3>Flappy Phi</h3>
+      <p>4 level với interval 40/30/25/20ms, thắng ở 50 điểm, điều khiển bằng phím ↓, có tạm dừng, chơi lại và kỷ lục.</p>
+      <a href="flappy-bird.html">Chơi game</a></div>
+  </div>
+
+  <h2>Cải tiến thêm cho Flappy Bird</h2>
+  <ul>
+    <li>Giới hạn tốc độ rơi và bay, chỉnh lực nhấn và trọng lực để chim phản hồi nhanh, dễ điều khiển hơn.</li>
+    <li>Thu hẹp vùng va chạm của chim để không thua khi chỉ chạm phần trong suốt của ảnh.</li>
+    <li>Khe giữa hai ống rộng ở level thấp và hẹp dần; vị trí khe mới không lệch quá xa khe trước.</li>
+    <li>Tạm dừng (P), chơi lại (R), lưu kỷ lục, chim nghiêng theo hướng bay, hỗ trợ chạm trên điện thoại.</li>
+  </ul>
+
+  <p><a href="../index.html">← Về trang chính của repo</a></p>
+</main>
+</body>
+</html>
