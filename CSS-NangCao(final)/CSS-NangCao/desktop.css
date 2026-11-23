@@ -1,0 +1,66 @@
+/* desktop.css – áp dụng khi màn hình >= 768px */
+
+.mode::after {
+  content: "Đang dùng: desktop.css";
+  font-weight: bold;
+  color: #2e7a5a;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  background: #1d2a44;
+  padding: 0 16px;
+  border-radius: 6px;
+}
+
+.brand {
+  color: #ffd65a;
+  font-weight: bold;
+  margin-right: 24px;
+}
+
+.menu-toggle,.menu-btn {
+  display: none;
+}
+/* không cần nút menu trên desktop */
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 16px;
+}
+
+.menu a:hover {
+  background: #2b4a6b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.tile {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.tile img {
+  width: 100%;
+  display: block;
+}
+
+.tile h3 {
+  margin: 8px 0 4px;
+}

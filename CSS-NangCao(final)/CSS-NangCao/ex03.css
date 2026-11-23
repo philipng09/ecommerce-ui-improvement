@@ -1,0 +1,57 @@
+.wrap {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.box {
+  width: 420px;
+  max-width: 100%;
+  border: 3px solid #1d2a44;
+  background: #fff;
+}
+
+.box img {
+  width: 100%;
+  display: block;
+}
+
+.positioned {
+  position: relative;
+}
+/* mốc cho các nhãn absolute bên trong */
+
+.tag {
+  position: absolute;
+  background: #e8483b;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.tl {
+  top: 10px;
+  left: 10px;
+}
+
+.tr {
+  top: 10px;
+  right: 10px;
+}
+
+.bl {
+  bottom: 10px;
+  left: 10px;
+}
+
+.br {
+  bottom: 10px;
+  right: 10px;
+}
+
+.page {
+  top: 70px;
+  right: 20px;
+  background: #1d2a44;
+}

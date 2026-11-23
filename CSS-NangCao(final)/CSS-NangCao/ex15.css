@@ -1,0 +1,60 @@
+.btns {
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  margin-right: 12px;
+  border-radius: 24px;
+  background: #e8483b;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.btn:hover {
+  background: #1d2a44;
+  transform: translateY(-3px);
+}
+
+.btn.outline {
+  background: transparent;
+  color: #1d2a44;
+  border: 2px solid #1d2a44;
+  transition: background-color .3s, color .3s;
+}
+
+.btn.outline:hover {
+  background: #1d2a44;
+  color: #fff;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.tcard {
+  margin: 0;
+  width: 260px;
+  background: #fff;
+  padding: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+
+.tcard img {
+  width: 100%;
+  display: block;
+}
+
+.tcard:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 26px rgba(0,0,0,.3);
+}
+
+.smooth {
+  transition: transform .4s ease, box-shadow .4s ease;
+}

@@ -1,0 +1,25 @@
+/* Tuỳ chỉnh nhẹ trên nền Bootstrap 3 */
+
+.hero {
+  background: linear-gradient(120deg,#1d2a44,#2b6a8f);
+  color: #fff;
+  margin-top: 10px;
+}
+
+.hero h1 {
+  font-size: 44px;
+}
+
+.tour .panel-body {
+  padding: 10px;
+}
+
+.nested {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+/* hàng lồng trong cột */
+
+.foot {
+  padding: 20px 0;
+}

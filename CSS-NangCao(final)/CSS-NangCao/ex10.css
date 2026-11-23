@@ -1,0 +1,42 @@
+.layout {
+  background: #fff;
+  padding: 16px;
+}
+
+.left {
+  float: left;
+  width: 220px;
+  background: #1d2a44;
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.left a {
+  color: #ffd65a;
+}
+
+.left ul {
+  padding-left: 18px;
+}
+
+.main {
+  margin-left: 240px;
+}
+
+.main img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.main h2 {
+  margin-top: 0;
+}
+
+.foot {
+  clear: both;
+  margin-top: 16px;
+  padding: 10px;
+  background: #f1efe8;
+  text-align: center;
+}

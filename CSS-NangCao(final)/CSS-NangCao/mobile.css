@@ -1,0 +1,77 @@
+/* mobile.css – áp dụng khi màn hình < 768px */
+
+.mode::after {
+  content: "Đang dùng: mobile.css";
+  font-weight: bold;
+  color: #e8483b;
+}
+
+.site-nav {
+  background: #1d2a44;
+  padding: 10px 14px;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: #ffd65a;
+  font-weight: bold;
+}
+
+.menu-toggle {
+  display: none;
+}
+/* 7.13: menu ngang đổi thành nút ☰, bấm để mở menu dọc (không cần JavaScript) */
+
+.menu-btn {
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  width: 100%;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.menu-toggle:checked ~ .menu {
+  display: block;
+}
+
+.menu a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px;
+  border-top: 1px solid #2b4a6b;
+}
+
+.grid {
+  display: block;
+  margin-top: 12px;
+}
+
+.tile {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.tile img {
+  width: 100%;
+  display: block;
+}
+
+.tile h3 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}

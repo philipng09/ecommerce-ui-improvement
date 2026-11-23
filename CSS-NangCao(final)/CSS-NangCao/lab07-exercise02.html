@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 7.2 – Relative Positioning</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <link rel="stylesheet" href="ex02.css">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.2 – Relative Positioning</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note"><code>position: relative</code> dịch phần tử khỏi vị trí gốc bằng top/left nhưng <b>vẫn giữ chỗ cũ</b> trong document flow, nên các phần tử khác không bị đẩy.</p>
+  <div class="row">
+    <figure class="card"><img src="halong-small.jpg" alt=""><figcaption>Hạ Long – bình thường</figcaption></figure>
+    <figure class="card moved"><img src="sapa-small.jpg" alt=""><figcaption>Sa Pa – relative top:30px left:40px</figcaption></figure>
+    <figure class="card"><img src="dalat-small.jpg" alt=""><figcaption>Đà Lạt – không bị đẩy</figcaption></figure>
+  </div>
+  <p>Khung nét đứt cho thấy chỗ cũ của Sa Pa vẫn được giữ.</p>
+</main>
+</body>
+</html>

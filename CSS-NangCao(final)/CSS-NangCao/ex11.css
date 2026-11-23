@@ -1,0 +1,42 @@
+.three {
+  position: relative;
+  background: #fff;
+  padding: 16px;
+  min-height: 520px;
+}
+
+.col-left,.col-right {
+  position: absolute;
+  top: 16px;
+  width: 200px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.col-left {
+  left: 16px;
+  background: #1d2a44;
+  color: #fff;
+}
+
+.col-left a {
+  color: #ffd65a;
+}
+
+.col-right {
+  right: 16px;
+  background: #f1efe8;
+}
+
+.col-main {
+  margin: 0 232px;
+}
+
+.col-main img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.col-main h2,.col-left h3,.col-right h3 {
+  margin-top: 0;
+}

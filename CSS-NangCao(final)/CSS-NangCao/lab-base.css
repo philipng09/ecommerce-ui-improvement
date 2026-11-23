@@ -1,0 +1,10 @@
+/* Khung trang dùng chung cho mọi exercise (đầu trang, ghi chú) */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1d2a44;background:#f7f6f2;line-height:1.55}
+.lab-head{background:#1d2a44;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-head h1{margin:0;font-size:20px}
+.lab-head a{color:#ffd65a}
+.lab-wrap{max-width:1000px;margin:0 auto;padding:20px}
+.note{background:#fff;border-left:4px solid #e0a100;padding:10px 14px;margin:0 0 20px;font-size:14px}
+.note code{background:#f1efe8;padding:1px 4px}
+h2.demo{font-size:16px;margin:24px 0 8px;color:#5b6478;text-transform:uppercase;letter-spacing:.05em}

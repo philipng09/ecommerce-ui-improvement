@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <!-- 7.13 Setting the Viewport: khai báo viewport để điện thoại hiển thị đúng chiều rộng thật -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 7.12 & 7.13 – Media Queries, Viewport</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <!-- 7.12 Media Queries: 2 stylesheet riêng, trình duyệt chọn theo chiều rộng màn hình -->
+  <link rel="stylesheet" href="desktop.css" media="screen and (min-width: 768px)">
+  <link rel="stylesheet" href="mobile.css" media="screen and (max-width: 767px)">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.12 &amp; 7.13 – Media Queries &amp; Viewport</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note">Màn hình ≥ 768px dùng <code>desktop.css</code>: menu ngang, lưới 3 cột. Màn hình &lt; 768px dùng <code>mobile.css</code>: menu thu thành nút ☰ (7.13), lưới 1 cột. Thu hẹp cửa sổ để thấy bố cục đổi. <span class="mode"></span></p>
+  <nav class="site-nav" id="viewport">
+    <span class="brand">Du lịch Việt</span>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle"><label for="menu-toggle" class="menu-btn">☰ Menu</label>
+    <ul class="menu"><li><a href="#">Trang chủ</a></li><li><a href="#">Điểm đến</a></li><li><a href="#">Tour</a></li><li><a href="#">Liên hệ</a></li></ul>
+  </nav>
+  <div class="grid"><article class="tile"><img src="halong-small.jpg" alt="Hạ Long"><h3>Hạ Long</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article><article class="tile"><img src="sapa-small.jpg" alt="Sa Pa"><h3>Sa Pa</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article><article class="tile"><img src="dalat-small.jpg" alt="Đà Lạt"><h3>Đà Lạt</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article><article class="tile"><img src="muine-small.jpg" alt="Mũi Né"><h3>Mũi Né</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article><article class="tile"><img src="hoian-small.jpg" alt="Hội An"><h3>Hội An</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article><article class="tile"><img src="ninhbinh-small.jpg" alt="Ninh Bình"><h3>Ninh Bình</h3><p>Tour 2–3 ngày, khởi hành hằng tuần.</p></article></div>
+</main>
+</body>
+</html>

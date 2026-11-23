@@ -1,0 +1,46 @@
+.tf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 40px;
+  padding: 30px;
+  background: #fff;
+}
+
+.slot {
+  outline: 2px dashed #9aa3b5;
+  outline-offset: 2px;
+}
+
+.tf {
+  margin: 0;
+  background: #fff;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.tf img {
+  width: 100%;
+  display: block;
+}
+
+.tf figcaption {
+  font-family: monospace;
+  font-size: 13px;
+  padding-top: 6px;
+}
+
+.rotate {
+  transform: rotate(-8deg);
+}
+
+.skew {
+  transform: skew(-12deg,4deg);
+}
+
+.translate {
+  transform: translate(30px,20px);
+}
+
+.scale {
+  transform: scale(1.2);
+}

@@ -1,0 +1,32 @@
+.box {
+  background: #fff;
+  padding: 10px;
+  border: 1px solid #ddd;
+  display: flow-root;
+  margin-bottom: 10px;
+}
+
+.box img {
+  width: 200px;
+}
+
+.fl {
+  float: left;
+  margin-right: 10px;
+}
+
+.fr {
+  float: right;
+  margin-left: 10px;
+}
+
+.footer {
+  background: #1d2a44;
+  color: #fff;
+  padding: 10px;
+}
+
+.cleared {
+  clear: both;
+  background: #2e7a5a;
+}

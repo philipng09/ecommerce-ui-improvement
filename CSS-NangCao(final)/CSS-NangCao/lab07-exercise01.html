@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 7.1 – Document Flow</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <link rel="stylesheet" href="ex01.css">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.1 – Document Flow</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note">Phần tử <b>block</b> (p, div, h2) chiếm hết chiều ngang và xuống dòng; phần tử <b>inline</b> (span, a, img, strong) nằm cùng dòng với chữ. Thuộc tính <code>display</code> đổi cách hiển thị này.</p>
+  <h2 class="demo">1. Mặc định</h2>
+  <div class="flow">
+    <p>Đoạn văn là phần tử block.</p>
+    <p>Đoạn thứ hai, trong đó có <span>span inline</span>, <a href="#">liên kết inline</a> và <strong>chữ đậm</strong>.</p>
+    <img src="halong-small.jpg" alt="Hạ Long" width="120"><img src="sapa-small.jpg" alt="Sa Pa" width="120">
+  </div>
+  <h2 class="demo">2. Đổi display</h2>
+  <div class="flow changed">
+    <p class="as-inline">p → inline</p><p class="as-inline">p → inline</p>
+    <span class="as-block">span → block</span>
+    <a href="#" class="as-ib">a → inline-block 1</a><a href="#" class="as-ib">a → inline-block 2</a>
+    <img src="halong-small.jpg" alt="Hạ Long" width="120" class="as-block">
+    <p class="as-none">Đoạn này bị ẩn bằng display:none nên không chiếm chỗ.</p>
+  </div>
+</main>
+</body>
+</html>

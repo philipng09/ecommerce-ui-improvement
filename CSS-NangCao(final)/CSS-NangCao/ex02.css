@@ -1,0 +1,43 @@
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  margin: 0;
+  width: 220px;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid #ddd;
+  outline: 2px dashed transparent;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+.card figcaption {
+  font-size: 13px;
+  padding-top: 6px;
+}
+
+.moved {
+  position: relative;
+  top: 30px;
+  left: 40px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  z-index: 1;
+}
+/* vẽ "bóng" vị trí gốc bằng outline của phần tử ảo */
+
+.moved::before {
+  content: "";
+  position: absolute;
+  inset: -30px auto auto -40px;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #e8483b;
+  z-index: -1;
+}

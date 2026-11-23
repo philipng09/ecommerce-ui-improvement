@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 7.6 – Floating in a Container</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <link rel="stylesheet" href="ex06.css">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.6 – Floating in a Container</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note">Phần tử float không được tính vào chiều cao của cha, nên khung trên bị "sập". Khung dưới dùng <code>display: flow-root</code> (hoặc clearfix) để chứa trọn phần tử float.</p>
+  <div class="cols">
+    <div class="container broken"><img src="dalat-small.jpg" alt=""><p>Khung không chứa float: viền dưới bị ảnh tràn qua.</p></div>
+    <div class="container fixed"><img src="dalat-small.jpg" alt=""><p>Khung có <code>display: flow-root</code>: bao trọn ảnh.</p></div>
+  </div>
+</main>
+</body>
+</html>

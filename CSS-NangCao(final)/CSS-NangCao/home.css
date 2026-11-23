@@ -1,0 +1,30 @@
+/* Trang chủ CSS nâng cao – portfolio cá nhân */
+:root{--ink:#1d2a44;--paper:#f7f6f2;--accent:#e0a100;--muted:#5b6478;--card:#fff;--line:#e3e6ee}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef5;--paper:#14273d;--muted:#9fb3c8;--card:#1c3350;--line:#2b4a6b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.hero{background:linear-gradient(120deg,#1d2a44,#2b6a8f);color:#fff;padding:48px 20px}
+.hero-inner{max-width:960px;margin:0 auto;display:flex;gap:28px;align-items:center}
+.eyebrow{margin:0;color:#ffd65a;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.hero h1{margin:4px 0 10px;font-size:clamp(28px,6vw,44px)}
+.facts{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.facts b{color:#ffd65a;margin-right:4px}
+main{max-width:960px;margin:0 auto;padding:10px 20px 40px}
+h2{font-size:22px;margin:34px 0 10px;border-left:5px solid var(--accent);padding-left:10px}
+.muted{color:var(--muted)}
+.groups{display:grid;gap:12px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.g-head{display:flex;gap:12px;align-items:baseline;margin-bottom:8px;font-weight:bold}
+.g-num{color:var(--accent);min-width:90px}
+.g-links{display:flex;flex-wrap:wrap;gap:8px}
+.g-links a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-size:14px;
+  transition:background-color .2s,color .2s,transform .2s}
+.g-links a:hover,.g-links a:focus-visible{background:var(--accent);color:#1d2a44;transform:translateY(-2px);outline:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;transition:box-shadow .3s}
+.cards article:hover{box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.cards h3{margin:0 0 6px;font-size:16px}
+.cards p{margin:0;font-size:14px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:14px}
+@media (max-width:600px){.hero-inner{flex-direction:column;text-align:center}.facts{justify-content:center}.g-head{flex-direction:column;gap:2px}}

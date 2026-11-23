@@ -1,0 +1,64 @@
+.fgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(170px,1fr));
+  gap: 14px;
+}
+
+.fgrid figure {
+  margin: 0;
+  background: #fff;
+  padding: 6px;
+  text-align: center;
+}
+
+.fgrid img {
+  width: 100%;
+  display: block;
+  transition: filter .4s;
+}
+
+.fgrid figcaption {
+  font-family: monospace;
+  font-size: 12px;
+  padding-top: 4px;
+}
+
+.saturate {
+  filter: saturate(2.5);
+}
+
+.grayscale {
+  filter: grayscale(100%);
+}
+
+.contrast {
+  filter: contrast(180%);
+}
+
+.brightness {
+  filter: brightness(140%);
+}
+
+.blur {
+  filter: blur(3px);
+}
+
+.invert {
+  filter: invert(100%);
+}
+
+.sepia {
+  filter: sepia(100%);
+}
+
+.hue {
+  filter: hue-rotate(120deg);
+}
+
+.opacity {
+  filter: opacity(40%);
+}
+
+.fgrid img:hover {
+  filter: none;
+}

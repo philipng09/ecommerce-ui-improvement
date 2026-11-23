@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 7.3 – Absolute Positioning</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <link rel="stylesheet" href="ex03.css">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.3 – Absolute Positioning</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note"><code>position: absolute</code> đưa phần tử ra khỏi document flow và định vị theo <b>tổ tiên gần nhất có position khác static</b>. Khung trái có <code>position: relative</code> nên các nhãn bám vào khung; khung phải không có nên nhãn bám theo trang.</p>
+  <div class="wrap">
+    <div class="box positioned"><img src="muine.jpg" alt="Mũi Né">
+      <span class="tag tl">top:10 left:10</span><span class="tag tr">top:10 right:10</span>
+      <span class="tag bl">bottom:10 left:10</span><span class="tag br">bottom:10 right:10</span></div>
+    <div class="box"><img src="hoian.jpg" alt="Hội An"><span class="tag page">absolute theo trang (top:70px right:20px)</span></div>
+  </div>
+</main>
+</body>
+</html>

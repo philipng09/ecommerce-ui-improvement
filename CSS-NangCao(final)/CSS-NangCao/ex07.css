@@ -1,0 +1,25 @@
+.gallery {
+  background: #fff;
+  padding: 10px;
+  display: flow-root;
+}
+
+.item {
+  float: left;
+  width: 180px;
+  margin: 8px;
+  background: #f7f6f2;
+  padding: 6px;
+  border: 1px solid #ddd;
+}
+
+.item img {
+  width: 100%;
+  display: block;
+}
+
+.item figcaption {
+  text-align: center;
+  font-size: 13px;
+  padding-top: 4px;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 7.4 – Stacking Using Z-Index</title>
+  <link rel="stylesheet" href="lab-base.css">
+  <link rel="stylesheet" href="ex04.css">
+</head>
+<body>
+<header class="lab-head"><h1>Exercise 7.4 – Stacking Using Z-Index</h1><a href="lab07.html">← Danh sách Lab 07</a></header>
+<main class="lab-wrap">
+  <p class="note">Các thẻ chồng lên nhau theo <code>z-index</code>: số lớn nằm trên. Phần tử con có z-index rất lớn vẫn <b>không vượt ra ngoài</b> lớp của cha khi cha tạo stacking context riêng (cha có position + z-index).</p>
+  <h2 class="demo">1. Ba thẻ chồng nhau</h2>
+  <div class="stage">
+    <div class="layer a">A · z-index: 1</div><div class="layer b">B · z-index: 3</div><div class="layer c">C · z-index: 2</div>
+  </div>
+  <h2 class="demo">2. Quan hệ cha/con</h2>
+  <div class="stage">
+    <div class="parent p1">Cha 1 · z-index: 1<div class="child">Con · z-index: 999</div></div>
+    <div class="parent p2">Cha 2 · z-index: 2</div>
+  </div>
+</main>
+</body>
+</html>
